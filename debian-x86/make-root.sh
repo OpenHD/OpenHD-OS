@@ -6,6 +6,7 @@ root="$work/root"
 if [[ ! -e "$root/etc/debian_version" ]]; then
     packages=$(sed '/^#/d; /^$/d' "$here/runtime.packages" | paste -sd,)
     mmdebstrap --architectures=amd64 --variant=minbase \
+        --aptopt='Acquire::Retries "5"' \
         --keyring="$work/keys/trixie.gpg" --include="$packages" \
         --dpkgopt='path-exclude=/usr/share/doc/*' \
         --dpkgopt='path-include=/usr/share/doc/*/copyright' \
@@ -14,6 +15,8 @@ if [[ ! -e "$root/etc/debian_version" ]]; then
         trixie "$root" \
         "deb [signed-by=$work/keys/trixie.gpg] https://deb.debian.org/debian trixie main contrib non-free-firmware non-free"
 fi
+install -d "$root/etc/apt/apt.conf.d"
+printf 'Acquire::Retries "5";\n' >"$root/etc/apt/apt.conf.d/90openhd-retries"
 printf 'deb https://deb.debian.org/debian trixie main contrib non-free-firmware non-free\ndeb https://deb.debian.org/debian-security trixie-security main contrib non-free-firmware non-free\ndeb https://deb.debian.org/debian trixie-updates main contrib non-free-firmware non-free\n' >"$root/etc/apt/sources.list"
 # Rebuilds must not follow the runtime resolver symlink into the build host.
 rm -f "$root/etc/resolv.conf"
