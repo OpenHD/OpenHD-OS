@@ -7,8 +7,10 @@ package_version="0.1+$(date -u +%Y%m%d%H%M%S)"
 if [[ ${OPENHD_SNAPSHOT_NUMBER:-} =~ ^[1-9][0-9]*$ ]]; then
     package_version="1:0.0.$OPENHD_SNAPSHOT_NUMBER"
 fi
+# shellcheck source=debian-x86/install-build-dependencies.sh
+source /install-build-dependencies.sh
 apt-get update
-apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config \
+install_build_dependencies apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config \
     python3 git rsync qtbase5-dev qtbase5-private-dev qtdeclarative5-dev \
     libqt5charts5-dev libqt5opengl5-dev libqt5texttospeech5-dev qtmultimedia5-dev \
     qttools5-dev-tools libavcodec-dev libavformat-dev libavutil-dev libswscale-dev \

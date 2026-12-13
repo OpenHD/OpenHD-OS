@@ -14,7 +14,9 @@ cp --dereference /etc/resolv.conf "$work/root/etc/resolv.conf"
 chroot "$work/root" apt-get update
 printf 'deb https://deb.debian.org/debian trixie-backports main\n' >"$work/root/etc/apt/sources.list.d/openhd-backports.list"
 chroot "$work/root" apt-get update
-chroot "$work/root" apt-get -t trixie-backports install -y --no-install-recommends \
+# shellcheck source=debian-x86/install-build-dependencies.sh
+source "$here/install-build-dependencies.sh"
+install_build_dependencies chroot "$work/root" apt-get -t trixie-backports install -y --no-install-recommends \
     hyprland hyprland-guiutils xdg-desktop-portal-hyprland \
     greetd quickshell mako-notifier foot xwayland thunar \
     dbus-x11 qt6-wayland qtwayland5 wvkbd nm-tray nm-connection-editor gnome-system-monitor lxpolkit arc-theme papirus-icon-theme \

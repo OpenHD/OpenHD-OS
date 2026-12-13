@@ -35,6 +35,7 @@ fi
 find "$work/builder/src" -type f \( -name '*.sh' -o -name '*.py' \) \
     -exec sed -i 's/\r$//' {} +
 install -m755 "$here/build-packages.sh" "$work/builder/build-packages.sh"
+install -m644 "$here/install-build-dependencies.sh" "$work/builder/install-build-dependencies.sh"
 install -m755 "$here/build-os-config.sh" "$work/builder/src/build-os-config.sh"
 mkdir -p "$work/builder/src/openhd-installer"
 cp "$here/installer/"* "$work/builder/src/openhd-installer/"
